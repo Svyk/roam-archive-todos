@@ -30,7 +30,7 @@ test("TODO query is descendant-scoped and updates only returned blocks", async (
   const runtime = createArchiveRuntime({ extensionAPI: extensionApi(browser.calls), settings: { enabled: true, debounceMs: 0, betweenUpdateMs: 0, betweenPageMs: 0 } });
   runtime.start();
   await runtime.markAllTodosAsDoneOnPage("Scoped Page");
-  assert.match(captured.query, /:block\/children\*/);
+  assert.match(captured.query, /:block\/page \?page/);
   assert.match(captured.query, /:in \$ \?pageTitle/);
   assert.equal(captured.title, "Scoped Page");
   assert.doesNotMatch(captured.query, /Scoped Page/);

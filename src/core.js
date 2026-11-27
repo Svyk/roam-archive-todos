@@ -52,7 +52,7 @@ export function createArchiveRuntime({ extensionAPI, settings = { ...DEFAULTS } 
           :in $ ?pageTitle
           :where
           [?page :node/title ?pageTitle]
-          [?page :block/children* ?block]
+          [?block :block/page ?page]
           [?block :block/uid ?uid]
           [?block :block/string ?string]
           [(clojure.string/includes? ?string "{{[[TODO]]}}")] ]`,
