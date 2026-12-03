@@ -208,8 +208,30 @@ function createArchiveTodosExtensionTools({ runtime, roam = defaultRoamApi(), ve
   return {
     name: "Archive TODOs",
     version,
-    description: "Preview or archive open TODO blocks on a named page via bounded page queries.",
+    description: "Marks the open {{[[TODO]]}} tasks on one page as {{[[DONE]]}}, with a preview first. It does not hide, move or delete blocks.",
     group: "Tasks",
+    guide: "Works on one page by exact title (page_title); for \"this page\", get the open page's title first. It changes only blocks whose text starts with {{[[TODO]]}}: that marker becomes {{[[DONE]]}} and the rest of the text stays. Existing DONE blocks, TODOs later in the text and BT_attr* blocks are left alone; nothing is hidden, moved or deleted. Always call at_preview_archive first and show the user the list, then call at_archive_page_todos once they agree. Archiving skips Better Tasks-managed tasks (returned as skipped), so the preview can list more blocks than get changed, and it refuses when the page has more than max_blocks open TODOs (default 50, up to 200). Do not mark a page's TODOs DONE by hand with block updates. Typing `[[Page]] #archive` in a block does the same thing from the UI.",
+    keywords: [
+      "archive",
+      "todos",
+      "open todos",
+      "complete",
+      "done",
+      "sweep",
+      "cleanup",
+      "mark done",
+      "close tasks",
+      "bulk complete",
+      "page todos",
+      "#archive"
+    ],
+    examples: [
+      "preview archiving open todos on this page",
+      "archive open todos on this page",
+      "mark every TODO on [[Project X]] as done",
+      "close out all open tasks on yesterday's page",
+      "how many open todos would be archived on this page"
+    ],
     tools: [
       {
         name: "at_preview_archive",

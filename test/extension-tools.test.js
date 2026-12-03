@@ -87,3 +87,24 @@ test("Archive TODOs extension tools check page existence, skip non-task/BT-manag
     else globalThis.window = prevWin;
   }
 });
+
+test("registration carries Tool Hub v0.5.0 metadata within limits", () => {
+  const reg = createArchiveTodosExtensionTools({ runtime: {}, roam: {} });
+  assert.equal(typeof reg.description, "string");
+  assert.ok(reg.description.length > 0 && reg.description.length <= 220, `description is ${reg.description.length} chars`);
+  assert.equal(typeof reg.guide, "string");
+  assert.ok(reg.guide.length > 0 && reg.guide.length <= 900, `guide is ${reg.guide.length} chars`);
+  assert.ok(Array.isArray(reg.keywords) && reg.keywords.length > 0 && reg.keywords.length <= 24);
+  for (const k of reg.keywords) {
+    assert.equal(typeof k, "string");
+    assert.ok(k.length > 0 && k.length <= 48, k);
+    assert.equal(k, k.toLowerCase(), k);
+  }
+  assert.equal(new Set(reg.keywords).size, reg.keywords.length);
+  assert.ok(Array.isArray(reg.examples) && reg.examples.length > 0 && reg.examples.length <= 12);
+  for (const e of reg.examples) {
+    assert.equal(typeof e, "string");
+    assert.ok(e.length > 0 && e.length <= 120, e);
+  }
+  for (const tool of reg.tools) assert.ok(reg.guide.includes(tool.name), `guide names ${tool.name}`);
+});
